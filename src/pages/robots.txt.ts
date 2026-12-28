@@ -4,7 +4,7 @@ export const GET: APIRoute = ({ site }) => {
   const isSharedPagesHost = site?.hostname === 'alexis01001415-oss.github.io';
   const rootRule = import.meta.env.PUBLIC_DEMO_MODE !== 'false' ? 'Disallow: /' : 'Allow: /';
   // UMBRAL is a separate, indexable Pages project on this shared hostname.
-  const projectRule = isSharedPagesHost ? '\nAllow: /umbral-blender-web/' : '';
+  const projectRule = isSharedPagesHost ? '\nAllow: /umbral-blender-web/\nAllow: /bravio-rodeo/' : '';
   const projectSitemap = isSharedPagesHost
     ? `Sitemap: ${new URL('umbral-blender-web/sitemap.xml', site).href}\n`
     : '';
